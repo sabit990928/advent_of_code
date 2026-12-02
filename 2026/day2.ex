@@ -1,4 +1,7 @@
 defmodule Day do
+  @waypoints ["o", "y", "g", "b", "v", "r"]
+
+  # Input for Part 1
   def load() do
     case File.read("input2.txt") do
       {:ok, body} ->
@@ -11,8 +14,29 @@ defmodule Day do
     end
   end
 
+  # Input for Part 2
+  def load_sorted() do
+    case File.read("input2.txt") do
+      {:ok, body} ->
+        body
+        |> String.graphemes()
+        |> Enum.sort(fn first, second ->
+          Enum.find_index(@waypoints, &(&1 == first)) <
+            Enum.find_index(@waypoints, &(&1 == second))
+        end)
+        |> Enum.reverse()
+
+      {:error, _} ->
+        IO.puts("Couldn't open the file.")
+    end
+  end
+
   def calculate_path() do
-    program = load()
+    # Part 1 path
+    # program = load()
+
+    # Part 2 path | longer
+    program = load_sorted()
 
     accumulator = 0
     current_position = "r"
